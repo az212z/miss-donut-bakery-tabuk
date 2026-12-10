@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مخبز وحلويات مس دونات — تبوك | دونات طازجة وكيك المناسبات والضيافة الفاخرة في تبوك - تبوك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #140c10;
+      --card: #21141b;
+      --primary: #f472b6;
+      --accent: #fcd34d;
+      --text: #fff1f2;
+      --border: rgba(244,114,182,0.25);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(12, 12, 16, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .active-cat {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--bg) !important;
+      border-color: transparent !important;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1.2deg); }
+    }
+    .float-anim {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.18); }
+      50% { box-shadow: 0 0 32px 6px rgba(255,255,255,0.08); }
+    }
+    .glow-btn {
+      animation: pulseGlow 3.5s infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Live Canvas (Remotion-Inspired 60fps Particle Motion) -->
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-xl shadow-lg" style="background:linear-gradient(135deg,#f472b6,#fcd34d);color:#140c10;">
+          م
+        </div>
+        <div>
+          <div class="font-black text-lg leading-tight">مخبز وحلويات مس دونات — تبوك</div>
+          <div class="text-[11px] opacity-70 tracking-wider">MISS DONUT & ARTISAN BAKERY • تبوك</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-bold">
+        <a href="#services" class="hover:opacity-100 opacity-80 transition">الخدمات والمنتجات</a>
+        <a href="#packages" class="hover:opacity-100 opacity-80 transition">الباقات والعروض</a>
+        <a href="#reviews" class="hover:opacity-100 opacity-80 transition">آراء العملاء</a>
+        <a href="#location" class="hover:opacity-100 opacity-80 transition">الموقع وساعات العمل</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-2 transition cursor-pointer" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+          <span>سلة الطلب</span>
+          <span id="cartCount" class="w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#fcd34d;color:#140c10;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative z-10 pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);color:#fcd34d;">
+          <span>★ 4.8 على قوقل ماب</span>
+          <span>•</span>
+          <span>مخبز وحلويات مناسبات</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.18]">
+          أشهى <span class='gradient-text'>الدونات الطازجة</span> وكيك المناسبات المصمم بشغف
+        </h1>
+
+        <p class="text-base sm:text-lg opacity-80 leading-relaxed max-w-2xl">
+          نخبز الدونات يومياً كل صباح بحشوات الكاسترد والفستق والشوكولاتة البلجيكية، مع تصميم كيك التخرج وأعياد الميلاد حسب الطلب في تبوك.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#services" class="px-8 py-4 rounded-2xl font-black text-base transition-transform hover:scale-105 glow-btn" style="background:linear-gradient(135deg,#f472b6,#fcd34d);color:#140c10;">
+            اطلب بوكس الدونات أو صمم كيكتك
+          </a>
+          <a href="https://wa.me/966509146630?text=مخبز وحلويات مس دونات — تبوك" target="_blank" rel="noopener" class="px-7 py-4 rounded-2xl font-bold text-base transition hover:opacity-90" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+            تواصل مباشر واتساب (050 914 6630)
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6">
+          <div class="p-5 rounded-2xl text-center" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+            <div class="text-2xl md:text-3xl font-black mb-1" style="color:#fcd34d;">كل صباح</div>
+            <div class="text-xs md:text-sm opacity-75">خَبز طازج 100%</div>
+        </div><div class="p-5 rounded-2xl text-center" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+            <div class="text-2xl md:text-3xl font-black mb-1" style="color:#fcd34d;">+25</div>
+            <div class="text-xs md:text-sm opacity-75">نكهة وحشوة مبتكرة</div>
+        </div><div class="p-5 rounded-2xl text-center" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+            <div class="text-2xl md:text-3xl font-black mb-1" style="color:#fcd34d;">ساعة</div>
+            <div class="text-xs md:text-sm opacity-75">تجهيز كيك المناسبات الفوري</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-[2rem] overflow-hidden p-3 float-anim" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);box-shadow:0 30px 70px rgba(0,0,0,0.45);">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80" alt="مخبز وحلويات مس دونات — تبوك" class="w-full h-[420px] object-cover rounded-[1.5rem]" loading="eager" />
+          <div class="p-5 flex items-center justify-between">
+            <div>
+              <div class="text-xs opacity-65">الفرع الرئيسي - تبوك</div>
+              <div class="font-extrabold text-sm mt-0.5">المصيف — شارع عمرو بن العاص</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold" style="background:rgba(34,197,94,0.16);color:#4ade80;">
+              مفتوح اليوم • 7:00 ص – 12:30 ص
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Banner -->
+  <section class="relative z-10 py-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+      <div class="max-w-3xl">
+        <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#fcd34d;">لماذا يختارنا أهالي تبوك؟</div>
+        <p class="text-base md:text-lg leading-relaxed opacity-90">مخبز مس دونات في حي المصيف بتبوك يقدم مخبوزات طازجة خالية من المواد الحافظة، وبوكسات ضيافة جاهزة للمدارس والشركات والزيارات العائلية.</p>
+      </div>
+      <a href="#location" class="shrink-0 px-6 py-3.5 rounded-2xl font-extrabold text-sm" style="border:1px solid #fcd34d;color:#fcd34d;">
+        عرض الموقع على الخريطة
+      </a>
+    </div>
+  </section>
+
+  <!-- Services / Catalog -->
+  <section id="services" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#fcd34d;">قائمة الخدمات والمنتجات</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-1">اختر ما يناسبك وأضفه لسلة الطلب</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="catBar">
+          <button onclick="filterItems('all', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 active-cat" style="border:1px solid rgba(244,114,182,0.25);">الكل</button><button onclick="filterItems('donuts', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(244,114,182,0.25);">بوكسات دونات</button><button onclick="filterItems('cakes', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(244,114,182,0.25);">كيك مناسبات</button><button onclick="filterItems('drinks', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(244,114,182,0.25);">مشروبات وقهوة</button>
+        </div>
+      </div>
+
+      <div id="itemsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-extrabold tracking-wider" style="color:#fcd34d;">باقات حصرية</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">باقات مصممة بعناية وتوفير أعلى</h2>
+        <p class="text-sm opacity-75 mt-2">اطلب الباقة مباشرة عبر واتساب بدون أي رسوم إضافية أو عمولات تطبيقات</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-7">
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+            
+            <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color:#fcd34d;">جمعة العصر</div>
+            <h3 class="text-2xl font-extrabold mb-3">باقة القهوة والدونات</h3>
+            <div class="flex items-baseline gap-1 mb-5">
+                <span class="text-4xl font-black" style="color:#f472b6;">89</span>
+                <span class="text-sm opacity-75">ر.س</span>
+            </div>
+            <ul class="space-y-3 mb-7 opacity-90"><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> بوكس 12 قطعة دونات مشكلة</li><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> ترمس قهوة أمريكية 1.5 لتر</li><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> أكواب وملحقات كاملة</li></ul>
+            <button onclick="quickOrderPackage('باقة القهوة والدونات', 89)" class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 hover:opacity-90 cursor-pointer" style="background:linear-gradient(135deg,#f472b6,#fcd34d);color:#140c10;">
+                احجز الباقة عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+            <span class="absolute -top-3 left-6 px-3 py-1 rounded-full text-xs font-extrabold" style="background:#fcd34d;color:#140c10;">وفر 45 ر.س</span>
+            <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color:#fcd34d;">الأكثر طلباً</div>
+            <h3 class="text-2xl font-extrabold mb-3">باقة الاحتفال والمناسبات</h3>
+            <div class="flex items-baseline gap-1 mb-5">
+                <span class="text-4xl font-black" style="color:#f472b6;">210</span>
+                <span class="text-sm opacity-75">ر.س</span>
+            </div>
+            <ul class="space-y-3 mb-7 opacity-90"><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> كيكة مناسبات مخصصة بالاسم</li><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> بوكس 24 ميني دونات</li><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> شموع وكرت إهداء فاخر</li><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> توصيل مبرد داخل تبوك</li></ul>
+            <button onclick="quickOrderPackage('باقة الاحتفال والمناسبات', 210)" class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 hover:opacity-90 cursor-pointer" style="background:linear-gradient(135deg,#f472b6,#fcd34d);color:#140c10;">
+                احجز الباقة عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+            
+            <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color:#fcd34d;">للمدارس والشركات</div>
+            <h3 class="text-2xl font-extrabold mb-3">باقة الضيافة الكبرى</h3>
+            <div class="flex items-baseline gap-1 mb-5">
+                <span class="text-4xl font-black" style="color:#f472b6;">295</span>
+                <span class="text-sm opacity-75">ر.س</span>
+            </div>
+            <ul class="space-y-3 mb-7 opacity-90"><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> 3 بوكسات درزن دونات (36 قطعة)</li><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> بوكس 24 ميني دونات</li><li class="flex items-center gap-2 text-sm"><span style="color:#fcd34d;">✦</span> تغليف خاص للمناسبات</li></ul>
+            <button onclick="quickOrderPackage('باقة الضيافة الكبرى', 295)" class="w-full py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 hover:opacity-90 cursor-pointer" style="background:linear-gradient(135deg,#f472b6,#fcd34d);color:#140c10;">
+                احجز الباقة عبر واتساب
+            </button>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#fcd34d;">تجارب العملاء في تبوك</span>
+          <h2 class="text-3xl font-black mt-1">تقييم 4.8 من 5 على خرائط قوقل</h2>
+        </div>
+        <div class="text-sm opacity-75">آراء من زوار الفرع</div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl reveal-card" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">غادة</div>
+                <div class="text-sm" style="color:#fcd34d;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"الدونات عندهم هشة وخفيفة جداً مو شاربة زيت أبداً، وبوكس الميني يبيض الوجه."</p>
+            <div class="mt-3 text-xs opacity-50">من آراء عملائنا</div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">مشاعل</div>
+                <div class="text-sm" style="color:#fcd34d;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"طلبت كيكة تخرج لبنتي وطلعت نفس التصميم بالضبط والطعم لذيذ."</p>
+            <div class="mt-3 text-xs opacity-50">من آراء عملائنا</div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">تركي</div>
+                <div class="text-sm" style="color:#fcd34d;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"أفطر عندهم الصباح دونات جليزد مع قهوة، مستوى ثابت ونظافة."</p>
+            <div class="mt-3 text-xs opacity-50">من آراء عملائنا</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Footer -->
+  <footer id="location" class="relative z-10 pt-16 pb-12 px-4 sm:px-6 mt-10" style="background:#21141b;border-top:1px solid rgba(244,114,182,0.25);">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 pb-12" style="border-bottom:1px solid rgba(244,114,182,0.25);">
+      <div>
+        <div class="font-black text-2xl mb-3">مخبز وحلويات مس دونات — تبوك</div>
+        <p class="text-sm opacity-75 leading-relaxed">دونات طازجة وكيك المناسبات والضيافة الفاخرة في تبوك — نخدم جميع أحياء مدينة تبوك (العليا، المروج، السليمانية، المصيف، الورود، الفيصلية، القادسية).</p>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#fcd34d;">العنوان وساعات العمل</div>
+        <ul class="space-y-2 text-sm opacity-85">
+          <li>📍 تبوك — حي المصيف، شارع عمرو بن العاص</li>
+          <li>🕒 يومياً: 7:00 ص – 12:30 ص</li>
+          <li>📞 هاتف / واتساب: <span dir="ltr">050 914 6630</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#fcd34d;">اطلب أو احجز الآن</div>
+        <p class="text-sm opacity-75 mb-4">تواصل مباشر مع إدارة الفرع لتأكيد الحجز أو الطلب الفوري.</p>
+        <a href="https://wa.me/966509146630" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-2xl font-extrabold text-sm" style="background:linear-gradient(135deg,#f472b6,#fcd34d);color:#140c10;">
+          مراسلة واتساب الفورية
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs opacity-60 gap-2">
+      <div>© 2026 مخبز وحلويات مس دونات — تبوك - تبوك. جميع الحقوق محفوظة.</div>
+      <div>تم التصميم والتطوير بمعايير تجربة مستخدم فاخرة</div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart / Booking Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute top-0 left-0 bottom-0 w-full max-w-md p-6 flex flex-col justify-between overflow-y-auto" style="background:#140c10;border-right:1px solid rgba(244,114,182,0.25);">
+      <div>
+        <div class="flex items-center justify-between pb-4" style="border-bottom:1px solid rgba(244,114,182,0.25);">
+          <h3 class="text-xl font-black">ملخص الطلب / الحجز</h3>
+          <button onclick="toggleCart()" class="w-9 h-9 rounded-xl font-bold cursor-pointer" style="background:#21141b;">✕</button>
+        </div>
+
+        <div id="cartItemsList" class="py-5 space-y-3"></div>
+
+        <div class="space-y-3 pt-4" style="border-top:1px solid rgba(244,114,182,0.25);">
+          <label class="block text-xs font-bold opacity-80">الاسم الكريم</label>
+          <input id="custName" type="text" placeholder="مثال: عبدالله البلوي" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);color:#fff1f2;" />
+
+          <label class="block text-xs font-bold opacity-80">الحي في تبوك / طريقة الاستلام</label>
+          <select id="custDistrict" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);color:#fff1f2;">
+            <option value="استلام من الفرع">استلام من الفرع (المصيف)</option>
+            <option value="حي العليا">توصيل / خدمة منزلية — حي العليا</option>
+            <option value="حي المروج">توصيل / خدمة منزلية — حي المروج</option>
+            <option value="حي السليمانية">توصيل / خدمة منزلية — حي السليمانية</option>
+            <option value="حي المصيف">توصيل / خدمة منزلية — حي المصيف</option>
+            <option value="حي الورود">توصيل / خدمة منزلية — حي الورود</option>
+            <option value="حي الفيصلية">توصيل / خدمة منزلية — حي الفيصلية</option>
+          </select>
+
+          <label class="block text-xs font-bold opacity-80">ملاحظات إضافية أو الموعد المفضل</label>
+          <input id="custNotes" type="text" placeholder="مثال: الساعة 8 مساءً" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#21141b;border:1px solid rgba(244,114,182,0.25);color:#fff1f2;" />
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5" style="border-top:1px solid rgba(244,114,182,0.25);">
+        <div class="flex items-center justify-between text-lg font-black mb-4">
+          <span>الإجمالي التقديري</span>
+          <span style="color:#fcd34d;"><span id="cartTotal">0</span> ر.س</span>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="w-full py-4 rounded-2xl font-black text-base cursor-pointer transition hover:opacity-95" style="background:linear-gradient(135deg,#f472b6,#fcd34d);color:#140c10;">
+          إرسال الطلب عبر واتساب الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [{'id': 1, 'cat': 'donuts', 'name': 'بوكس الدرزن المشكل (12 قطعة)', 'desc': 'تشكيلة فاخرة من الجليزد الكلاسيك، البستاشيو، النوتيلا، واللوتس.', 'price': 58, 'tag': 'الأكثر مبيعاً', 'img': 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=700&q=80'}, {'id': 2, 'cat': 'cakes', 'name': 'كيكة التخرج والمناسبات (طباعة وكتابة)', 'desc': 'كيكة فانيليا أو شوكولاتة بكريمة مخفوقة خفيفة وتصميم مخصص.', 'price': 145, 'tag': 'حسب الطلب', 'img': 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80'}, {'id': 3, 'cat': 'donuts', 'name': 'بوكس ميني دونات للضيافة (24 قطعة)', 'desc': 'مثالي للتوزيعات واجتماعات العمل مع صوصات تغميس جانبية.', 'price': 65, 'tag': 'ضيافة', 'img': 'https://images.unsplash.com/photo-1556913396-7a3c459ef68e?auto=format&fit=crop&w=700&q=80'}, {'id': 4, 'cat': 'cakes', 'name': 'كيكة الريد فيلفيت الفاخرة', 'desc': 'طبقات مخملية حمراء مع كريمة الجبن الغنية.', 'price': 130, 'tag': 'مميز', 'img': 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=80'}, {'id': 5, 'cat': 'drinks', 'name': 'آيس موكا بالشوكولاتة البيضاء', 'desc': 'مزيج القهوة المختصة مع الشوكولاتة البيضاء والحليب البارد.', 'price': 18, 'tag': 'منعش', 'img': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80'}, {'id': 6, 'cat': 'donuts', 'name': 'بومبولوني إيطالي محشو كاسترد', 'desc': 'عجينة هشة مغطاة بالسكر الناعم ومحشوة بكريمة الفانيليا الطبيعية.', 'price': 12, 'tag': 'جديد', 'img': 'https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=700&q=80'}];
+    const WHATSAPP_NUMBER = "966509146630";
+    const BRAND_NAME = "مخبز وحلويات مس دونات — تبوك";
+    let cart = [];
+
+    function renderItems(filter = 'all') {
+      const grid = document.getElementById('itemsGrid');
+      const list = filter === 'all' ? ITEMS : ITEMS.filter(i => i.cat === filter);
+      grid.innerHTML = list.map(item => `
+        <div class="rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 reveal-card visible" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="relative h-52 overflow-hidden">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold" style="background:rgba(12,12,16,0.78);color:var(--accent);backdrop-filter:blur(8px);">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-extrabold text-lg mb-1.5">${item.name}</h3>
+              <p class="text-xs opacity-75 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between">
+            <div class="font-black text-xl" style="color:var(--primary);">${item.price} <span class="text-xs font-normal opacity-75">ر.س</span></div>
+            <button onclick="addToCart(${item.id})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs cursor-pointer transition hover:opacity-90" style="background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--bg);">
+              + أضف للطلب
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-cat'));
+      if (btn) btn.classList.add('active-cat');
+      renderItems(cat);
+    }
+
+    function addToCart(id) {
+      const found = ITEMS.find(i => i.id === id);
+      if (!found) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...found, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function quickOrderPackage(title, price) {
+      cart.push({ id: Date.now(), name: title, price: price, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const listEl = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotal');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      countEl.textContent = totalQty;
+      totalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-10 text-sm opacity-60">السلة فارغة حالياً — اختر خدمة أو منتجاً للبدء</div>';
+        return;
+      }
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="font-bold text-sm">${item.name}</div>
+            <div class="text-xs opacity-75">${item.price} ر.س × ${item.qty}</div>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-xs px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 cursor-pointer">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(forceOpen = null) {
+      const drawer = document.getElementById('cartDrawer');
+      if (forceOpen === true) drawer.classList.remove('hidden');
+      else if (forceOpen === false) drawer.classList.add('hidden');
+      else drawer.classList.toggle('hidden');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert('يرجى إضافة خدمة أو منتج واحد على الأقل أولاً.');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim() || 'عميل جديد';
+      const district = document.getElementById('custDistrict').value;
+      const notes = document.getElementById('custNotes').value.trim() || 'لا يوجد';
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const lines = cart.map(i => `• ${i.name} (العدد: ${i.qty}) = ${i.price * i.qty} ر.س`).join('%0A');
+      const msg = `مرحباً ${BRAND_NAME}، أرغب بتأكيد الطلب التالي:%0A%0A${lines}%0A%0A*الإجمالي:* ${total} ر.س%0A*الاسم:* ${name}%0A*الموقع/الخدمة:* ${district}%0A*ملاحظات:* ${notes}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-card').forEach(el => observer.observe(el));
+
+    // Ambient 60fps Particle Canvas
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.15,
+        alpha: Math.random() * 0.55 + 0.15
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) p.y = h + 10;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `#fcd34d`;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    renderItems('all');
+    updateCartUI();
+  </script>
+</body>
+</html>
